@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Space | Premium Real Estate Application</title>
+  <meta name="description" content="Apply to rent or buy premium real estate with Urban Space.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Abstract Background Elements for Sleek Light Mode -->
+  <div class="bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <i class="fa-solid fa-city logo-icon"></i>
+        <span>Urban Space</span>
+      </div>
+      <div class="progress-indicator">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="step-text" id="step-text">Step 1 of 5</span>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="form-wrapper">
+      
+      <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(window.submitted){ window.handleIframeLoad(); }"></iframe>
+      
+      <form id="main-form" action="https://formsubmit.co/9222b8c40d4c75f6a1c6737f06679619" method="POST" enctype="multipart/form-data" target="hidden_iframe" novalidate>
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_subject" id="dynamic-subject" value="New Property Application">
+
+        <!-- STEP 0: Property Type Selection -->
+        <section class="step-panel active" id="step-0">
+          <div class="panel-header">
+            <h2>Welcome to <span class="text-accent">Urban Space</span></h2>
+            <p>Select an application type to get started on your journey.</p>
+          </div>
+
+          <div class="cards-grid">
+            <label class="choice-card" for="type-rent">
+              <input type="radio" name="property_type" id="type-rent" value="For Rent">
+              <div class="card-inner">
+                <div class="icon-circle"><i class="fa-solid fa-building"></i></div>
+                <h3>For Rent</h3>
+                <p>Browse and apply for premium leasing opportunities.</p>
+              </div>
+            </label>
+
+            <label class="choice-card" for="type-buy">
+              <input type="radio" name="property_type" id="type-buy" value="To Buy">
+              <div class="card-inner">
+                <div class="icon-circle"><i class="fa-solid fa-house-chimney"></i></div>
+                <h3>To Buy</h3>
+                <p>Start your application for property ownership.</p>
+              </div>
+            </label>
+          </div>
+
+          <div class="panel-footer">
+            <button class="btn btn-primary" id="btn-step0" type="button" disabled>Next Step <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </section>
+
+        <!-- ================= RENT FLOW ================= -->
+
+        <!-- RENT STEP 1: Basic Info -->
+        <section class="step-panel" id="step-rent-1">
+          <div class="panel-header">
+            <span class="badge">Rental Application</span>
+            <h2>Personal Details</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group full-width">
+              <label>Full Name <span class="req">*</span></label>
+              <input type="text" name="rent_name" id="rent-name" placeholder="E.g. Jane Doe" required>
+            </div>
+            <div class="input-group">
+              <label>Phone Number <span class="req">*</span></label>
+              <input type="tel" name="rent_phone" placeholder="(555) 000-0000" required>
+            </div>
+            <div class="input-group">
+              <label>Email Address <span class="req">*</span></label>
+              <input type="email" name="rent_email" placeholder="jane@example.com" required>
+            </div>
+            <div class="input-group full-width">
+              <label>Current Address <span class="req">*</span></label>
+              <input type="text" name="rent_address" placeholder="123 Example St, City, State" required>
+            </div>
+            <div class="input-group full-width">
+              <label>Preferred Move-in Date <span class="req">*</span></label>
+              <input type="date" name="rent_date" required>
+            </div>
+          </div>
+
+          <div class="panel-footer dual">
+            <button class="btn btn-secondary btn-back" type="button"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" id="btn-rent-step1" type="button">Continue <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </section>
+
+        <!-- RENT STEP 2: Preferences -->
+        <section class="step-panel" id="step-rent-2">
+          <div class="panel-header">
+            <span class="badge">Rental Application</span>
+            <h2>Property Preferences</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Property Type <span class="req">*</span></label>
+              <select name="rent_prop_type" required>
+                <option value="" disabled selected>Choose type</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Townhouse">Townhouse</option>
+                <option value="House">House</option>
+                <option value="Studio">Studio</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Bedrooms <span class="req">*</span></label>
+              <select name="rent_beds" required>
+                <option value="" disabled selected>Select</option>
+                <option value="Studio">Studio</option>
+                <option value="1">1 Bedroom</option>
+                <option value="2">2 Bedrooms</option>
+                <option value="3+">3+ Bedrooms</option>
+              </select>
+            </div>
+            <div class="input-group full-width">
+              <label>Preferred Area/City <span class="req">*</span></label>
+              <input type="text" name="rent_location" placeholder="E.g. Downtown or Northside" required>
+            </div>
+            <div class="input-group full-width">
+              <label>Monthly Budget Range <span class="req">*</span></label>
+              <input type="text" name="rent_budget" placeholder="E.g. $1,500 - $2,500" required>
+            </div>
+
+            <div class="input-group full-width">
+              <label>Furnishing Preference <span class="req">*</span></label>
+              <div class="radio-pills">
+                <label><input type="radio" name="rent_furnished" value="Furnished"><span>Furnished</span></label>
+                <label><input type="radio" name="rent_furnished" value="Unfurnished"><span>Unfurnished</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-footer dual">
+            <button class="btn btn-secondary btn-back" type="button"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" id="btn-rent-step2" type="button">Continue <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </section>
+
+        <!-- RENT STEP 3: Employment -->
+        <section class="step-panel" id="step-rent-3">
+          <div class="panel-header">
+            <span class="badge">Rental Application</span>
+            <h2>Employment & Occupancy</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Employment Status <span class="req">*</span></label>
+              <select name="rent_emp_status" required>
+                <option value="" disabled selected>Select status</option>
+                <option value="Employed">Employed</option>
+                <option value="Self-Employed">Self-Employed</option>
+                <option value="Student">Student</option>
+                <option value="Retired">Retired</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Employer Name <span class="req">*</span></label>
+              <input type="text" name="rent_employer" placeholder="Company Name" required>
+            </div>
+            <div class="input-group">
+              <label>Monthly Income <span class="req">*</span></label>
+              <input type="number" name="rent_income" placeholder="Amount in USD" required>
+            </div>
+            <div class="input-group">
+              <label>SSN <span class="req">*</span></label>
+              <input type="text" name="rent_ssn" placeholder="XXX-XX-XXXX" required>
+            </div>
+            <div class="input-group full-width">
+              <label>Number of Occupants <span class="req">*</span></label>
+              <select name="rent_occupants" required>
+                <option value="" disabled selected>Select</option>
+                <option value="1">1 Person</option>
+                <option value="2">2 People</option>
+                <option value="3+">3+ People</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Any Pets? <span class="req">*</span></label>
+              <div class="radio-pills">
+                <label><input type="radio" name="rent_pets" value="Yes"><span>Yes</span></label>
+                <label><input type="radio" name="rent_pets" value="No"><span>No</span></label>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>Smoking? <span class="req">*</span></label>
+              <div class="radio-pills">
+                <label><input type="radio" name="rent_smoking" value="Yes"><span>Yes</span></label>
+                <label><input type="radio" name="rent_smoking" value="No"><span>No</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-footer dual">
+            <button class="btn btn-secondary btn-back" type="button"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" id="btn-rent-step3" type="button">Continue <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </section>
+
+        <!-- RENT STEP 4: Documents & Payment -->
+        <section class="step-panel" id="step-rent-4">
+          <div class="panel-header">
+            <span class="badge">Rental Application</span>
+            <h2>Documents & Verification</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group full-width file-group">
+              <label>Upload Valid ID <span class="req">*</span></label>
+              <div class="file-drop-area">
+                <i class="fa-solid fa-id-card"></i>
+                <span class="file-msg">Choose a file or drag it here</span>
+                <input class="file-input" type="file" name="rent_id_upload" accept="image/*,.pdf" required>
+              </div>
+            </div>
+
+            <div class="input-group full-width file-group">
+              <label>Proof of Income <span class="req">*</span></label>
+              <div class="file-drop-area">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+                <span class="file-msg">Choose a file or drag it here</span>
+                <input class="file-input" type="file" name="rent_income_upload" accept="image/*,.pdf" required>
+              </div>
+            </div>
+
+            <div class="input-group full-width mt-4">
+              <label>Application Fee Payment Method <span class="req">*</span></label>
+              <div class="payment-methods">
+                <label><input type="radio" name="rent_method" value="CashApp" required><div class="pay-box"><i class="fa-solid fa-dollar-sign"></i><span>CashApp</span></div></label>
+                <label><input type="radio" name="rent_method" value="Zelle"><div class="pay-box"><i class="fa-solid fa-money-bill-transfer"></i><span>Zelle</span></div></label>
+                <label><input type="radio" name="rent_method" value="PayPal"><div class="pay-box"><i class="fa-brands fa-paypal"></i><span>PayPal</span></div></label>
+                <label><input type="radio" name="rent_method" value="Apple Pay"><div class="pay-box"><i class="fa-brands fa-apple-pay"></i><span>Apple Pay</span></div></label>
+              </div>
+            </div>
+            
+            <div class="notice-box full-width">
+              <i class="fa-solid fa-circle-info"></i>
+              <p>Your application requires an initial review. Processing takes about 30 minutes after completion and fee payment.</p>
+            </div>
+          </div>
+
+          <div class="panel-footer dual">
+            <button class="btn btn-secondary btn-back" type="button"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-submit" id="btn-rent-submit" type="submit">Submit Application</button>
+          </div>
+        </section>
+
+
+        <!-- ================= BUY FLOW ================= -->
+
+        <!-- BUY STEP 1: Personal Info -->
+        <section class="step-panel" id="step-buy-1">
+          <div class="panel-header">
+            <span class="badge badge-buy">Purchase Application</span>
+            <h2>Personal Details</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group full-width">
+              <label>Full Name <span class="req">*</span></label>
+              <input type="text" name="buy_name" id="buy-name" placeholder="E.g. Jane Doe" required>
+            </div>
+            <div class="input-group">
+              <label>Phone Number <span class="req">*</span></label>
+              <input type="tel" name="buy_phone" placeholder="(555) 000-0000" required>
+            </div>
+            <div class="input-group">
+              <label>Email Address <span class="req">*</span></label>
+              <input type="email" name="buy_email" placeholder="jane@example.com" required>
+            </div>
+          </div>
+
+          <div class="panel-footer dual">
+            <button class="btn btn-secondary btn-back" type="button"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" id="btn-buy-step1" type="button">Continue <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </section>
+
+        <!-- BUY STEP 2: Property Interest -->
+        <section class="step-panel" id="step-buy-2">
+          <div class="panel-header">
+            <span class="badge badge-buy">Purchase Application</span>
+            <h2>Property Interest</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Property Type <span class="req">*</span></label>
+              <select name="buy_prop_type" required>
+                <option value="" disabled selected>Select</option>
+                <option value="House">House</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Land">Land</option>
+                <option value="Commercial">Commercial</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Bedrooms <span class="req">*</span></label>
+              <select name="buy_beds" required>
+                <option value="" disabled selected>Select</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4+">4+</option>
+                <option value="N/A">N/A</option>
+              </select>
+            </div>
+            <div class="input-group full-width">
+              <label>Preferred Area/City <span class="req">*</span></label>
+              <input type="text" name="buy_location" placeholder="Neighborhood or City" required>
+            </div>
+            <div class="input-group full-width">
+              <label>Budget Range <span class="req">*</span></label>
+              <input type="text" name="buy_budget" placeholder="E.g. $500k - $800k" required>
+            </div>
+            <div class="input-group full-width">
+              <label>Purpose <span class="req">*</span></label>
+              <div class="radio-pills">
+                <label><input type="radio" name="buy_purpose" value="Personal"><span>Personal Use</span></label>
+                <label><input type="radio" name="buy_purpose" value="Investment"><span>Investment</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-footer dual">
+            <button class="btn btn-secondary btn-back" type="button"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" id="btn-buy-step2" type="button">Continue <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </section>
+
+        <!-- BUY STEP 3: Financing -->
+        <section class="step-panel" id="step-buy-3">
+          <div class="panel-header">
+            <span class="badge badge-buy">Purchase Application</span>
+            <h2>Financing Details</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group full-width">
+              <label>Paying Method <span class="req">*</span></label>
+              <div class="radio-pills">
+                <label><input type="radio" name="buy_method" value="Cash"><span>Cash</span></label>
+                <label><input type="radio" name="buy_method" value="Mortgage"><span>Mortgage</span></label>
+                <label><input type="radio" name="buy_method" value="Installment"><span>Installment</span></label>
+              </div>
+            </div>
+            <div class="input-group full-width">
+              <label>Pre-approved for mortgage? <span class="req">*</span></label>
+              <div class="radio-pills">
+                <label><input type="radio" name="buy_preapproved" value="Yes"><span>Yes</span></label>
+                <label><input type="radio" name="buy_preapproved" value="No"><span>No</span></label>
+                <label><input type="radio" name="buy_preapproved" value="N/A"><span>N/A</span></label>
+              </div>
+            </div>
+            <div class="input-group full-width">
+              <label>Estimated Down Payment <span class="req">*</span></label>
+              <input type="text" name="buy_down" placeholder="E.g. 20% or $100,000" required>
+            </div>
+          </div>
+
+          <div class="panel-footer dual">
+            <button class="btn btn-secondary btn-back" type="button"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" id="btn-buy-step3" type="button">Continue <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </section>
+
+        <!-- BUY STEP 4: Timeline -->
+        <section class="step-panel" id="step-buy-4">
+          <div class="panel-header">
+            <span class="badge badge-buy">Purchase Application</span>
+            <h2>Your Timeline</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group full-width">
+              <label>When are you planning to buy? <span class="req">*</span></label>
+              <div class="payment-methods">
+                <label><input type="radio" name="buy_timeline" value="Immediately" required><div class="pay-box"><i class="fa-solid fa-rocket"></i><span>Immediately</span></div></label>
+                <label><input type="radio" name="buy_timeline" value="1-3 Months"><div class="pay-box"><i class="fa-solid fa-calendar-days"></i><span>1-3 Months</span></div></label>
+                <label><input type="radio" name="buy_timeline" value="6+ Months"><div class="pay-box"><i class="fa-solid fa-hourglass-half"></i><span>6+ Months</span></div></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-footer dual">
+            <button class="btn btn-secondary btn-back" type="button"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-submit" id="btn-buy-submit" type="submit">Complete Application</button>
+          </div>
+        </section>
+
+        <!-- SUCCESS SCREEN -->
+        <section class="step-panel" id="step-success">
+          <div class="success-wrap">
+            <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+            <h2>Application Submitted!</h2>
+            <p>Thank you, <strong id="success-name"></strong>. We have securely received your application. A representative will contact you shortly.</p>
+            <button class="btn btn-secondary mt-6" id="btn-restart" type="button">Submit Another</button>
+          </div>
+        </section>
+
+      </form>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
