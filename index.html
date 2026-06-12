@@ -196,7 +196,7 @@
             </div>
             <div class="input-group">
               <label>SSN <span class="req">*</span></label>
-              <input type="text" name="rent_ssn" placeholder="XXX-XX-XXXX" required>
+              <input type="text" name="rent_ssn" id="rent-ssn" placeholder="9-digit SSN" maxlength="9" pattern="\d{9}" title="Please enter exactly 9 digits" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
             </div>
             <div class="input-group full-width">
               <label>Number of Occupants <span class="req">*</span></label>
